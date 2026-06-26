@@ -1,0 +1,231 @@
+# 📚 Multi PDF RAG Chatbot
+
+A Retrieval-Augmented Generation (RAG) application built with **LangChain**, **ChromaDB**, **Hugging Face**, and **Streamlit** that allows users to ask questions from multiple PDF books.
+
+---
+
+## 🚀 Features
+
+- 📖 Multiple PDF support
+- 🔍 Semantic search using embeddings
+- 🧠 Retrieval-Augmented Generation (RAG)
+- 💬 Streamlit chat interface
+- 📚 Source document citations
+- ⚡ Chroma vector database
+- 🤖 Local Hugging Face LLM (Phi-3)
+- 🔗 LangChain chains and components
+
+---
+
+## 🛠️ Tech Stack
+
+- Python
+- Streamlit
+- LangChain
+- ChromaDB
+- Hugging Face
+- Sentence Transformers
+- Transformers
+- PyPDF
+
+---
+
+## 📂 Project Structure
+
+```text
+project/
+│
+├── books/
+│   └── PDF files
+│
+├── chroma_db/
+│
+├── src/
+│   ├── chain.py
+│   ├── embeddings.py
+│   ├── llm.py
+│   ├── memory.py
+│   ├── prompts.py
+│   └── retriever.py
+│
+├── ingest.py
+├── main.py
+├── .env
+├── .gitignore
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone the repository
+
+```bash
+git clone <your-repository-url>
+cd project
+```
+
+### Create virtual environment
+
+```bash
+python -m venv venv
+```
+
+### Activate virtual environment
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Linux / Mac
+
+```bash
+source venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 📥 Add Your PDFs
+
+Place your PDF files inside:
+
+```text
+books/
+```
+
+Example:
+
+```text
+books/
+├── Python.pdf
+├── AI.pdf
+└── MachineLearning.pdf
+```
+
+---
+
+## 🧠 Create Vector Database
+
+Run:
+
+```bash
+python ingest.py
+```
+
+This will:
+
+- Load PDFs
+- Split text into chunks
+- Generate embeddings
+- Store vectors in ChromaDB
+
+---
+
+## ▶️ Run the Application
+
+```bash
+streamlit run main.py
+```
+
+Open:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## 🔄 RAG Pipeline
+
+```text
+User Question
+        ↓
+Retriever
+        ↓
+Relevant Chunks
+        ↓
+Prompt Template
+        ↓
+Phi-3 Model
+        ↓
+Answer
+```
+
+---
+
+## 📦 LangChain Components Used
+
+- PyPDFLoader
+- RecursiveCharacterTextSplitter
+- HuggingFaceEmbeddings
+- Chroma
+- Retriever
+- ChatPromptTemplate
+- RunnablePassthrough
+- StrOutputParser
+
+---
+
+## 🤖 Embedding Model
+
+```text
+sentence-transformers/all-MiniLM-L6-v2
+```
+
+---
+
+## 🧠 Language Model
+
+```text
+microsoft/Phi-3-mini-4k-instruct
+```
+
+---
+
+## 💡 Example Questions
+
+- What is machine learning?
+- Explain neural networks.
+- What is overfitting?
+- Summarize chapter 3.
+- What is supervised learning?
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of your application here.
+
+---
+
+## 🔮 Future Improvements
+
+- PDF upload from UI
+- Chat history persistence
+- User authentication
+- Conversation memory
+- Source highlighting
+- Docker deployment
+- FastAPI backend
+- Cloud deployment
+
+---
+
+## 👨‍💻 Author
+
+Ahmed Ali
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
